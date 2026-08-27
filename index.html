@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cotiza repuestos, aceites, accesorios y cascos para motocicleta por WhatsApp." />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>Moto Repuestos Adrian y Nicole</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="store-brand" id="storeBrand" type="button" data-view-target="inicio" aria-label="Ir al inicio">
+        <span class="store-logo-shell"><img id="storeLogo" src="images/logos/moto-repuestos-adrian.png" alt="Logo de Moto Repuestos Adrian" /></span>
+        <span class="store-name-wrap">
+          <strong id="storeName">Moto Repuestos Adrian</strong>
+          <small>Repuestos y accesorios para moto</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" type="button" data-view-target="inicio">Inicio</button>
+        <button class="nav-link" type="button" data-view-target="repuestos">Repuestos</button>
+        <button class="nav-link" type="button" data-view-target="aceites">Aceites</button>
+        <button class="nav-link" type="button" data-view-target="proteccion">Cascos</button>
+        <button class="nav-link" type="button" data-view-target="accesorios">Accesorios</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="bike-chip" id="bikeChip" type="button" aria-label="Seleccionar motocicleta">
+          <span>🏍️</span>
+          <span class="bike-chip-copy"><small>Mi moto</small><strong id="bikeChipText">Seleccionar</strong></span>
+        </button>
+        <button class="quote-button" id="openQuoteButton" type="button" aria-label="Abrir lista de cotización">
+          <span>Lista</span><strong id="quoteCount">0</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section class="app-view active" data-view="inicio">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">Encuentra la pieza correcta</span>
+          <h1>Repuestos para tu moto, sin complicaciones.</h1>
+          <p>Selecciona tu motocicleta, busca por nombre o guíate por imágenes. Luego agrega lo que necesitas a una sola lista y envíala por WhatsApp.</p>
+
+          <div class="global-search-wrap">
+            <label class="global-search" for="globalSearch">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+              <input id="globalSearch" type="search" placeholder="Busca: carburador, pastillas, 20W-50, casco..." autocomplete="off" />
+            </label>
+            <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-view-target="repuestos">Buscar repuestos</button>
+            <button class="secondary-button" type="button" id="heroBikeButton">Seleccionar mi moto</button>
+          </div>
+
+          <div class="trust-row">
+            <span>✓ Cotización por WhatsApp</span>
+            <span>✓ Catálogo por marca y modelo</span>
+            <span>✓ Guía visual de piezas</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-identity-card" id="heroIdentityCard">
+            <img id="heroStoreLogo" src="images/logos/moto-repuestos-adrian.png" alt="" />
+            <div><small>Tienda activa</small><strong id="heroStoreName">Moto Repuestos Adrian</strong></div>
+          </div>
+          <svg class="hero-bike-svg" viewBox="0 0 760 520">
+            <defs>
+              <linearGradient id="bikeRed" x1="0" x2="1"><stop stop-color="#ff2a2a"/><stop offset="1" stop-color="#b8001a"/></linearGradient>
+              <linearGradient id="bikeBlue" x1="0" x2="1"><stop stop-color="#255aa8"/><stop offset="1" stop-color="#0f2f66"/></linearGradient>
+              <filter id="bikeShadow"><feDropShadow dx="0" dy="24" stdDeviation="20" flood-opacity=".25"/></filter>
+            </defs>
+            <g filter="url(#bikeShadow)">
+              <circle cx="190" cy="360" r="92" fill="#121722" stroke="#d5d8de" stroke-width="12"/>
+              <circle cx="190" cy="360" r="48" fill="#232a36" stroke="#7c8795" stroke-width="5"/>
+              <circle cx="560" cy="360" r="92" fill="#121722" stroke="#d5d8de" stroke-width="12"/>
+              <circle cx="560" cy="360" r="48" fill="#232a36" stroke="#7c8795" stroke-width="5"/>
+              <path d="M190 360 292 236l116 5 82 119H302Z" fill="none" stroke="#d7dde6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M286 234c35-73 94-112 174-112h80l-34 58-108 24Z" fill="url(#bikeRed)"/>
+              <path d="M426 134h111l57 55-111 10Z" fill="#f7f9fc"/>
+              <path d="M485 189 560 360" stroke="#d7dde6" stroke-width="16" stroke-linecap="round"/>
+              <path d="M466 184h97" stroke="url(#bikeBlue)" stroke-width="13" stroke-linecap="round"/>
+              <path d="m559 184 42-31" stroke="#d7dde6" stroke-width="11" stroke-linecap="round"/>
+              <path d="M307 221 245 174" stroke="#d7dde6" stroke-width="11" stroke-linecap="round"/>
+              <path d="M226 172h75" stroke="#d7dde6" stroke-width="11" stroke-linecap="round"/>
+              <path d="M321 250h101l-13 81h-94Z" fill="#152238" stroke="#73849b" stroke-width="5"/>
+              <path d="M410 331h98" stroke="url(#bikeRed)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M278 359h60" stroke="url(#bikeBlue)" stroke-width="11" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="garage-section" id="garageSection">
+        <div class="section-title-row">
+          <div><span class="eyebrow dark">Mi motocicleta</span><h2>Primero dinos qué moto tienes</h2></div>
+          <p>Así tu solicitud llegará con la marca y el modelo correctos.</p>
+        </div>
+
+        <div class="garage-card">
+          <label><span>Marca</span><select id="garageBrand"><option value="">Selecciona una marca</option></select></label>
+          <label><span>Modelo</span><select id="garageModel" disabled><option value="">Selecciona un modelo</option></select></label>
+          <label><span>Año</span><select id="garageYear"><option value="">Año opcional</option></select></label>
+          <button class="primary-button garage-save" id="saveBikeButton" type="button">Guardar mi moto</button>
+
+          <div class="custom-catalog-entry hidden" id="garageCustomBrandPanel">
+            <label><span>Nombre de la nueva marca</span><input id="garageCustomBrandName" type="text" placeholder="Ejemplo: KYMCO, TVS o LONCIN" maxlength="40" autocomplete="off" /></label>
+            <button class="secondary-button custom-add-button" id="garageAddCustomBrandButton" type="button">Agregar marca</button>
+          </div>
+
+          <div class="custom-catalog-entry hidden" id="garageCustomModelPanel">
+            <label><span>Nombre del modelo</span><input id="garageCustomModelName" type="text" placeholder="Ejemplo: Agility 125" maxlength="60" autocomplete="off" /></label>
+            <small>El modelo quedará guardado dentro de esta marca para futuras cotizaciones.</small>
+          </div>
+        </div>
+        <div class="saved-bike-banner hidden" id="savedBikeBanner"></div>
+      </section>
+
+      <section class="home-categories-section">
+        <div class="section-title-row">
+          <div><span class="eyebrow dark">Categorías</span><h2>¿Qué estás buscando?</h2></div>
+          <p>Cada catálogo abre por separado para mantener la página limpia y rápida.</p>
+        </div>
+
+        <div class="home-category-grid">
+          <button class="home-category-card" type="button" data-view-target="repuestos">
+            <span class="category-visual parts-visual">⚙️</span>
+            <span><strong>Repuestos</strong><small>Motor, frenos, transmisión, luces y más</small></span>
+            <b>→</b>
+          </button>
+          <button class="home-category-card" type="button" data-view-target="aceites">
+            <span class="category-visual oil-visual">🛢️</span>
+            <span><strong>Aceites</strong><small>2T, 4T, 10W-40, 20W-50 y más</small></span>
+            <b>→</b>
+          </button>
+          <button class="home-category-card" type="button" data-view-target="proteccion">
+            <span class="category-visual helmet-visual">🪖</span>
+            <span><strong>Cascos</strong><small>Filtra por marca y ordena por precio</small></span>
+            <b>→</b>
+          </button>
+          <button class="home-category-card" type="button" data-view-target="accesorios">
+            <span class="category-visual accessory-visual">🧤</span>
+            <span><strong>Accesorios</strong><small>Guantes, impermeables, candados y más</small></span>
+            <b>→</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="popular-systems-section">
+        <div class="section-title-row">
+          <div><span class="eyebrow dark">Búsqueda rápida</span><h2>Busca por sistema de la moto</h2></div>
+          <button class="text-link" type="button" data-view-target="repuestos">Ver todos los repuestos →</button>
+        </div>
+        <div class="system-grid" id="homeSystemGrid"></div>
+      </section>
+
+      <section class="service-strip">
+        <article><strong>1</strong><span><b>Selecciona tu moto</b><small>Marca, modelo y año</small></span></article>
+        <article><strong>2</strong><span><b>Agrega productos</b><small>Repuestos, aceites o cascos</small></span></article>
+        <article><strong>3</strong><span><b>Envía tu lista</b><small>Todo en un mensaje de WhatsApp</small></span></article>
+      </section>
+    </section>
+
+    <!-- REPUESTOS -->
+    <section class="app-view" data-view="repuestos">
+      <div class="view-header">
+        <button class="back-button" type="button" data-view-target="inicio">← Inicio</button>
+        <div><span class="eyebrow dark">Catálogo</span><h1>Repuestos</h1><p>Busca por nombre, sistema o imagen de referencia.</p></div>
+      </div>
+
+      <div class="vehicle-context" id="partsVehicleContext"></div>
+
+      <section class="catalog-toolbar">
+        <label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="partsSearch" type="search" placeholder="Buscar repuesto..." /></label>
+        <select id="partsCategoryFilter"><option value="Todos">Todos los sistemas</option></select>
+        <select id="partsSort"><option value="name">Ordenar A–Z</option><option value="category">Ordenar por sistema</option></select>
+      </section>
+
+      <div class="parts-layout">
+        <aside class="visual-finder">
+          <div class="visual-finder-head"><span>Guía visual</span><h3>¿No sabes el nombre?</h3><p>Selecciona la imagen que más se parece.</p></div>
+          <div class="visual-finder-grid" id="visualFinderGrid"></div>
+        </aside>
+        <section class="results-area">
+          <div class="results-top"><strong id="partsResultCount">0 repuestos</strong><span id="activePartsFilter"></span></div>
+          <div class="product-grid parts-product-grid" id="partsGrid"></div>
+          <div class="pagination" id="partsPagination"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ACEITES -->
+    <section class="app-view" data-view="aceites">
+      <div class="view-header">
+        <button class="back-button" type="button" data-view-target="inicio">← Inicio</button>
+        <div><span class="eyebrow dark">Catálogo</span><h1>Aceites</h1><p>Selecciona el tipo, viscosidad y presentación.</p></div>
+      </div>
+      <section class="catalog-toolbar three-columns">
+        <label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="oilSearch" type="search" placeholder="Buscar 20W-50, 2 tiempos..." /></label>
+        <select id="oilTypeFilter"><option value="Todos">Todos los tipos</option></select>
+        <select id="oilSort"><option value="default">Orden recomendado</option><option value="grade">Ordenar por viscosidad</option></select>
+      </section>
+      <div class="product-grid" id="oilGrid"></div>
+    </section>
+
+    <!-- CASCOS -->
+    <section class="app-view" data-view="proteccion">
+      <div class="view-header">
+        <button class="back-button" type="button" data-view-target="inicio">← Inicio</button>
+        <div><span class="eyebrow dark">Protección</span><h1>Cascos</h1><p>Filtra por marca y organiza los productos por precio.</p></div>
+      </div>
+      <section class="catalog-toolbar three-columns">
+        <label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="helmetSearch" type="search" placeholder="Buscar casco o marca..." /></label>
+        <select id="helmetBrandFilter"><option value="Todas">Todas las marcas</option></select>
+        <select id="helmetSort"><option value="default">Orden original</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+      </section>
+      <div class="results-top"><strong id="helmetCount">0 cascos</strong><span>Los precios mostrados se confirman por WhatsApp.</span></div>
+      <div class="product-grid" id="helmetGrid"></div>
+    </section>
+
+    <!-- ACCESORIOS -->
+    <section class="app-view" data-view="accesorios">
+      <div class="view-header">
+        <button class="back-button" type="button" data-view-target="inicio">← Inicio</button>
+        <div><span class="eyebrow dark">Catálogo</span><h1>Accesorios</h1><p>Productos para la moto y para el motociclista.</p></div>
+      </div>
+      <section class="catalog-toolbar three-columns">
+        <label class="catalog-search"><svg viewBox="0 0 24 24"><path d="m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="accessorySearch" type="search" placeholder="Buscar accesorio..." /></label>
+        <select id="accessoryCategoryFilter"><option value="Todas">Todas las categorías</option></select>
+        <select id="accessorySort"><option value="default">Orden original</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+      </section>
+      <div class="product-grid" id="accessoryGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Moto Repuestos Adrian · Moto Repuestos Nicole</strong><small>Cotizaciones al +502 3650 0543</small></div>
+    <button type="button" data-view-target="inicio">Volver al inicio</button>
+  </footer>
+
+  <!-- SELECTOR DE MOTO -->
+  <div class="modal-backdrop" id="bikeModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bikeModalTitle">
+      <button class="modal-close" type="button" data-close-bike-modal aria-label="Cerrar">×</button>
+      <span class="eyebrow dark">Mi motocicleta</span>
+      <h2 id="bikeModalTitle">Selecciona tu moto</h2>
+      <p>Guardaremos esta selección en tu navegador para completar las cotizaciones.</p>
+      <div class="modal-form">
+        <label><span>Marca</span><select id="modalBikeBrand"><option value="">Selecciona una marca</option></select></label>
+        <label><span>Modelo</span><select id="modalBikeModel" disabled><option value="">Selecciona un modelo</option></select></label>
+        <label><span>Año</span><select id="modalBikeYear"><option value="">Año opcional</option></select></label>
+
+        <div class="custom-catalog-entry hidden" id="modalCustomBrandPanel">
+          <label><span>Nombre de la nueva marca</span><input id="modalCustomBrandName" type="text" placeholder="Ejemplo: KYMCO, TVS o LONCIN" maxlength="40" autocomplete="off" /></label>
+          <button class="secondary-button custom-add-button" id="modalAddCustomBrandButton" type="button">Agregar marca</button>
+        </div>
+
+        <div class="custom-catalog-entry hidden" id="modalCustomModelPanel">
+          <label><span>Nombre del modelo</span><input id="modalCustomModelName" type="text" placeholder="Ejemplo: Agility 125" maxlength="60" autocomplete="off" /></label>
+          <small>El modelo quedará guardado dentro de esta marca.</small>
+        </div>
+      </div>
+      <button class="primary-button full-width" id="modalSaveBikeButton" type="button">Guardar mi moto</button>
+    </div>
+  </div>
+
+  <!-- LISTA DE COTIZACIÓN -->
+  <div class="drawer-backdrop" id="quoteBackdrop"></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div><small>Tu selección</small><h2>Lista de cotización</h2></div>
+      <button class="drawer-close" id="closeQuoteButton" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div class="drawer-bike" id="drawerBike"></div>
+    <div class="quote-items" id="quoteItems"></div>
+    <label class="notes-field"><span>Observaciones opcionales</span><textarea id="quoteNotes" rows="3" placeholder="Ejemplo: necesito entrega, color específico, modelo 2024..."></textarea></label>
+    <div class="drawer-footer">
+      <button class="clear-quote" id="clearQuoteButton" type="button">Vaciar lista</button>
+      <button class="whatsapp-send" id="sendQuoteButton" type="button" disabled>Enviar por WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="catalogo-productos.js"></script>
+  <script src="part-images.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
